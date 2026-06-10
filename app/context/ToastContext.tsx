@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons'; // Import Ionicons
+import { Ionicons } from '@expo/vector-icons';
 import React, { createContext, useCallback, useContext, useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -15,20 +15,18 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const showToast = useCallback((message: string, type: ToastType = 'success') => {
         setToast({ message, type });
-        // Automatically dismiss the flash message banner after 2.5 seconds
         setTimeout(() => setToast(null), 2500);
     }, []);
 
-    // Helper configuration object to determine the specific icon name and its Tailwind color
     const getIconConfig = (type: ToastType): { name: keyof typeof Ionicons.photoSizeMapping; color: string } => {
         switch (type) {
             case 'success':
-                return { name: 'checkmark-circle', color: '#22c55e' }; // Green
+                return { name: 'checkmark-circle', color: '#22c55e' };
             case 'error':
-                return { name: 'alert-circle', color: '#ef4444' };     // Red
+                return { name: 'alert-circle', color: '#ef4444' };
             case 'info':
             default:
-                return { name: 'information-circle', color: '#3b82f6' }; // Blue
+                return { name: 'information-circle', color: '#3b82f6' };
         }
     };
 
@@ -39,17 +37,13 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             {children}
             {toast && iconConfig && (
                 <View className="absolute top-12 left-5 right-5 z-50 rounded-xl p-4 shadow-lg flex-row items-center bg-zinc-900 border border-zinc-800">
-                    
-                    {/* Native Vector Icon Element */}
                     <View className="mr-3">
-                        <Ionicons 
-                            name={iconConfig.name} 
-                            size={22} 
-                            color={iconConfig.color} 
+                        <Ionicons
+                            name={iconConfig.name}
+                            size={22}
+                            color={iconConfig.color}
                         />
                     </View>
-
-                    {/* Notification Body Text */}
                     <Text className="text-white font-medium text-sm flex-1">
                         {toast.message}
                     </Text>

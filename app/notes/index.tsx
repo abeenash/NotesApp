@@ -12,7 +12,6 @@ const NotesScreen = () => {
     const [modalVisible, setModalVisible] = useState<boolean>(false)
     const [newNote, setNewNote] = useState<string>('')
     const [loading, setLoading] = useState<boolean>(true)
-    // const [error, setError] = useState<string | null>(null)
     const { showToast } = useToast()
 
     //fetching the notes

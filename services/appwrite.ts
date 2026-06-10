@@ -1,4 +1,4 @@
-import { Client, Databases } from "react-native-appwrite";
+import { Account, Client, Databases } from "react-native-appwrite";
 
 interface AppWriteConfig{
     endpoint: string
@@ -34,5 +34,7 @@ client.setPlatform(process.env.EXPO_PUBLIC_APPWRITE_PACKAGE_NAME || "")
 
 const database = new Databases(client)
 
-export { client, config, database };
+const account = new Account(client)
+
+export { account, client, config, database };
 
