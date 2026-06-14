@@ -3,8 +3,11 @@ import { Note } from "@/components/NoteItem"
 import NoteList from "@/components/NoteList"
 import NoteSkeleton from "@/components/NoteSkeleton"
 import noteService from '@/services/noteService'
+import { Ionicons } from "@expo/vector-icons"
+import { useRouter } from "expo-router"
 import { useEffect, useState } from "react"
 import { Alert, Text, TouchableOpacity, View } from "react-native"
+import { useAuth } from "../context/AuthContext"
 import { useToast } from "../context/ToastContext"
 
 const NotesScreen = () => {
@@ -13,15 +16,25 @@ const NotesScreen = () => {
     const [newNote, setNewNote] = useState<string>('')
     const [loading, setLoading] = useState<boolean>(true)
     const { showToast } = useToast()
+    const router = useRouter()
+    const { user, loading: authLoading } = useAuth()
+
+    useEffect(() => {
+        if (!authLoading && !user) {
+            router.replace('/auth')
+        }
+    }, [user, authLoading])
 
     //fetching the notes
     useEffect(() => {
-        fetchNotes()
-    }, [])
+        if (user) {
+            fetchNotes()
+        }
+    }, [user])
 
     const fetchNotes = async () => {
         setLoading(true)
-        const res = await noteService.getNotes()
+        const res = await noteService.getNotes(user!.$id)
 
         if (res.error) {
             showToast(res.error, 'error')
@@ -49,7 +62,7 @@ const NotesScreen = () => {
     const addNote = async () => {
         if (newNote.trim() === "") return
 
-        const res = await noteService.addNote(newNote)
+        const res = await noteService.addNote(user!.$id, newNote)
 
         if (res.error) {
             showToast(res.error, 'error')
@@ -93,7 +106,7 @@ const NotesScreen = () => {
                     showToast(res.error, 'error')
                 } else {
                     setNotes(notes.filter((note) => note.$id !== id))
-                    showToast('Note deleted forever.','info')
+                    showToast('Note deleted forever.', 'info')
                 }
             }
         }])
@@ -108,7 +121,16 @@ const NotesScreen = () => {
                     <NoteSkeleton />
                     <NoteSkeleton />
                 </View>
-            ) : (
+            ) : notes.length === 0 ? (
+                <View className="flex-1 justify-center items-center px-6 mb-20">
+                    <View className="bg-purple-100 p-6 rounded-full mb-4 shadow-sm">
+                        <Ionicons name="document-text-outline" size={56} color="#a855f7" />
+                    </View>
+                    <Text className="text-xl font-bold text-gray-800 mb-2">Oops! No notes yet</Text>
+                    <Text className="text-gray-500 text-center text-sm leading-relaxed">
+                        Your secure cloud notepad is completely empty. Tap the button below to capture your very first thought!
+                    </Text>
+                </View>) : (
                 <NoteList notes={notes}
                     onDelete={deleteNote}
                     onEdit={editNote} />

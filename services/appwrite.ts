@@ -26,11 +26,26 @@ an Android/iOS app (in this case, just Android) with this specific bundle ID
 so trust my requests.
 Then I passed that authenticated client into new Databases(client) to 
 unlock database commands.  */
-const client = new Client()
-    .setEndpoint(config.endpoint)
-    .setProject(config.projectId)
+const client = new Client();
 
-client.setPlatform(process.env.EXPO_PUBLIC_APPWRITE_PACKAGE_NAME || "")
+if (config.endpoint) {
+    client.setEndpoint(config.endpoint);
+} else {
+    console.warn("Appwrite endpoint is not defined. Please check your environment variables.");
+}
+
+if (config.projectId) {
+    client.setProject(config.projectId);
+} else {
+    console.warn("Appwrite project ID is not defined. Please check your environment variables.");
+}
+
+const packageName = process.env.EXPO_PUBLIC_APPWRITE_PACKAGE_NAME;
+if (packageName) {
+    client.setPlatform(packageName);
+} else {
+    console.warn("Appwrite package name is not defined. Please check your environment variables.");
+}
 
 const database = new Databases(client)
 

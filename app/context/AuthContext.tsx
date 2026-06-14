@@ -49,7 +49,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const res = await authService.register(email, password)
 
         if (res && "error" in res) {
-            return {error: res.error}
+            return { error: res.error }
         }
 
         return login(email, password) // this logs in automatically after register
@@ -73,10 +73,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     );
 }
 
-
 export const useAuth = () => {
     const context = useContext(AuthContext)
-    if(!context){
+    if (!context) {
         throw new Error("useAuth must be called from within a valid AuthProvider wrapper container.")
     }
     return context

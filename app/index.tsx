@@ -1,15 +1,30 @@
 import PostImage from "@/assets/images/post-it.png";
 import { useRouter } from "expo-router";
-import React from "react";
+import React, { useEffect } from "react";
 import {
+  ActivityIndicator,
   Image,
   Text,
   TouchableOpacity,
   View
 } from "react-native";
+import { useAuth } from "./context/AuthContext";
 
 const HomeScreen = () => {
-  const router = useRouter();
+  const router = useRouter()
+  const { user, loading } = useAuth()
+
+  useEffect(() => {
+    if (!loading && user) {
+      router.replace('/notes')
+    }
+  }, [user, loading])
+
+  if (loading) {
+    return <View className="justify-center items-center text-center">
+      <ActivityIndicator size='large' color='#007bff' />
+    </View>
+  }
   return (
     <View className="flex-1 bg-gray-200 justify-center items-center p-5">
       <Image

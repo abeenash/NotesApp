@@ -14,13 +14,16 @@ const databaseService = {
     //I passed the arguments as `dbId` and `colId` so that if in the 
     //possible future, I want any other feature like profile or todo or comments,
     //then I don't need to write new database code. I call this exact function with just different IDs.
-    async listDocuments<T extends Models.Document>(dbId: string, colId: string): Promise<T[] | DatabaseError> {
+    async listDocuments<T extends Models.Document>(dbId: string, colId: string,
+        queries:string[] = []
+    ): Promise<T[] | DatabaseError> {
         try {
             const res = await database.listDocuments({
                 databaseId: dbId,
-                collectionId: colId
+                collectionId: colId,
+                queries
             })
-            return (res.documents as unknown as T[]) || []
+            return res.documents as unknown as T[] || []
         }
         catch (error: any) {
             console.error('Error fetching documents: ', error.message)

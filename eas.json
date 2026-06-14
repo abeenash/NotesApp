@@ -1,0 +1,30 @@
+{
+  "cli": {
+    "version": ">= 20.1.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_APPWRITE_PROJECT_ID": "6a2417e60030e77464db",
+        "EXPO_PUBLIC_APPWRITE_PROJECT_NAME": "Notes-App",
+        "EXPO_PUBLIC_APPWRITE_ENDPOINT": "https://fra.cloud.appwrite.io/v1",
+        "EXPO_PUBLIC_APPWRITE_DB_ID": "notes-app-db",
+        "EXPO_PUBLIC_APPWRITE_COL_NOTES_ID": "notes",
+        "EXPO_PUBLIC_APPWRITE_PACKAGE_NAME": "notes-app-android"
+      }
+    },
+    "production": {}
+  },
+  "submit": {
+    "production": {}
+  }
+}
