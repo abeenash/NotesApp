@@ -1,3 +1,4 @@
-NotesApp is a native app. React Native brings the best parts of developing with React to native development.
-Check the app I made by clicking the link below to watch almost 5-minute development walkthrough of the application running live on an Android device:
+NotesApp is built using React-Native. It really feels good doing this project unlike the other projects since most of them were browser-based. 
+
+Lol! You'll see for yourself by clicking this link below. And yeah, I really appreciate feedbacks. 
 **https://youtu.be/dcIrrSUoCYg**
